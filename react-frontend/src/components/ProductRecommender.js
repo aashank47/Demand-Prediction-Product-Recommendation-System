@@ -134,7 +134,7 @@ function ProductRecommender() {
                             onChange={e => handleInput(e.target.value)}
                             onFocus={() => searchText && setShowDrop(true)}
                             onBlur={() => setTimeout(() => setShowDrop(false), 200)}
-                            placeholder='Search e.g. "Apple Laptop" or paste code "88EB4558"'
+                            placeholder='Search e.g. "Redmi mobile" or paste code "88EB4558"'
                             style={styles.input}
                             onKeyDown={e => {
                                 if (e.key === "Enter")  handleRecommend()

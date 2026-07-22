@@ -1,5 +1,3 @@
-// Lets user enter a price and see predicted demand.
-// Also shows a chart of demand across price range.
 
 import { useState }          from "react"
 import { LineChart, Line,
@@ -93,7 +91,7 @@ function DemandPredictor() {
                     <div style={styles.resultItem}>
                         <span style={styles.label}>Price</span>
                         <span style={styles.value}>
-                            ₹{result.price.toLocaleString()}
+                            Rs{result.price.toLocaleString()}
                         </span>
                     </div>
                     <div style={styles.divider} />

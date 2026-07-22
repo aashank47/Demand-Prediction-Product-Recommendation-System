@@ -131,7 +131,7 @@ function UserRecommender() {
                                 <p style={styles.cardBrand}>{r.brand}</p>
                                 <p style={styles.cardProduct}>{r.product}</p>
                                 <p style={styles.cardPrice}>
-                                    ₹{r.price?.toLocaleString()}
+                                    Rs{r.price?.toLocaleString()}
                                 </p>
                                 <div style={styles.scoreBadge}>
                                     Score: {r.score}

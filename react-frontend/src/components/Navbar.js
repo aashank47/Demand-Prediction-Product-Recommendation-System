@@ -1,10 +1,11 @@
-function Navbar({ activePage, setActivePage, onToggleSidebar }) {
+function Navbar({ activePage, setActivePage, onToggleSidebar,user }) {
     const links = [
         { id: "home",      label: "Home" },
         { id: "demand",    label: "Demand Predictor" },
         { id: "recommend", label: "Product Recommender" },
         { id: "user",      label: "User Recommender" },
         { id: "model",     label: "Model Info" },
+        { id: "admin", label: "Admin" },
     ]
 
     return (
@@ -22,19 +23,21 @@ function Navbar({ activePage, setActivePage, onToggleSidebar }) {
             </div>
 
             <div style={styles.links}>
-                {links.map(link => (
-                    <button
-                        key={link.id}
-                        onClick={() => setActivePage(link.id)}
-                        style={{
-                            ...styles.link,
-                            ...(activePage === link.id ? styles.active : {})
-                        }}
-                    >
-                        {link.label}
-                    </button>
-                ))}
-            </div>
+             {links
+            .filter(link => link.id !== "admin" || user?.role === "admin")
+            .map(link => (
+                <button
+                    key={link.id}
+                    onClick={() => setActivePage(link.id)}
+                    style={{
+                        ...styles.link,
+                        ...(activePage === link.id ? styles.active : {})
+                    }}
+                >
+                    {link.label}
+                </button>
+            ))}
+             </div>
         </nav>
     )
 }

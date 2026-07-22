@@ -54,11 +54,16 @@ def train(x_values, y_values, learning_rate=0.1, epochs=2000):
     b = 0.0
     n = len(x_values)
 
-    for epoch in range(epochs):
+    for epoch in range(epochs): #repeat 2000 times
+        #predict with current m and b
         predictions = [predict(x, m, b) for x in x_values]
+        #calculate error (predidcted - actual)
         errors      = [predictions[i] - y_values[i] for i in range(n)]
+        #gradient tells us should m go up or down
         grad_m      = mean([errors[i] * x_values[i] for i in range(n)])
         grad_b      = mean(errors)
+        
+        #update m and b
         m           = m - learning_rate * grad_m
         b           = b - learning_rate * grad_b
 
@@ -69,12 +74,12 @@ def train(x_values, y_values, learning_rate=0.1, epochs=2000):
 
     return m, b
 
-
-def train_test_split(x_values, y_values, test_ratio=0.2):
-    split       = int(len(x_values) * (1 - test_ratio))
-    x_train     = x_values[:split]
+#training and testing split
+def train_test_split(x_values, y_values, test_ratio=0.2): #20% for testing
+    split       = int(len(x_values) * (1 - test_ratio)) #80% for training
+    x_train     = x_values[:split] #first 8000 rows
     y_train     = y_values[:split]
-    x_test      = x_values[split:]
+    x_test      = x_values[split:] #last 2000 rows
     y_test      = y_values[split:]
     return x_train, y_train, x_test, y_test
 
@@ -105,5 +110,5 @@ if __name__ == "__main__":
         q_norm   = predict(p_norm, m, b)
         q_real   = denormalize(q_norm, y_min, y_max)
         q_real   = max(1.0, min(10.0, q_real))
-        print(f"  Price ₹{price:>7,}  →  "
+        print(f"  Price Rs{price:>7,}  →  "
               f"Predicted quantity: {q_real:.1f}")

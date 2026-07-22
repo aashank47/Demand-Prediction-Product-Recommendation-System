@@ -1,4 +1,3 @@
-// src/services/api.js
 // Central place for all API calls.
 // Components never call fetch/axios directly — they use these functions.
 

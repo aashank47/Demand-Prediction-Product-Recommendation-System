@@ -10,9 +10,10 @@ import ModelInfo          from "./components/ModelInfo"
 import Login              from "./components/Login"
 import Register           from "./components/Register"
 import "./index.css"
+import AdminPanel from "./components/AdminPanel"
 
 function App() {
-    const { user }                          = useAuth()
+    const { user } = useAuth()
     const [activePage,   setActivePage]     = useState("home")
     const [authPage,     setAuthPage]       = useState("login")
     const [sidebarOpen,  setSidebarOpen]    = useState(false)
@@ -36,6 +37,7 @@ function App() {
             case "recommend": return <ProductRecommender />
             case "user":      return <UserRecommender />
             case "model":     return <ModelInfo />
+            case "admin": return <AdminPanel />
             default:          return <Dashboard setActivePage={setActivePage} />
         }
     }
@@ -47,6 +49,7 @@ function App() {
                 activePage={activePage}
                 setActivePage={setActivePage}
                 onToggleSidebar={() => setSidebarOpen(prev => !prev)}
+                user={user}
             />
 
             {/* Sidebar slides over content */}

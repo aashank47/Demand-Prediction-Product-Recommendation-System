@@ -3,9 +3,6 @@ import math
 import pandas as pd
 from data_prep import load_and_prepare
 
-
-# ── Core math ────────────────────────────────────────────────────────────────
-
 def dot_product(a, b):
     total = 0
     for i in range(len(a)):
@@ -28,10 +25,11 @@ def cosine_similarity(a, b):
     return dot_product(a, b) / (mag_a * mag_b)
 
 
-# ── Collaborative Filtering ──────────────────────────────────────────────────
+# ── Collaborative Filtering 
 
 def build_user_item_matrix(df):
     df = df.copy()
+    #create prodyct key: "Laptop_Dell" "Mobile Phone_Samsung"
     df["product_key"] = df["Product"] + "_" + df["Brand"]
 
     customers    = df["Customer Name"].unique().tolist()
@@ -80,7 +78,7 @@ def collaborative_recommend(target, df, matrix, customers,
         if qty > 0:
             already_bought.add(product_keys[p_idx])
 
-    # ── Try collaborative filtering first ────────────────────────────────────
+    # ── Try collaborative filtering first ───────────────────────────────────
     similar_users = find_similar_users(
         target, matrix, customers, customer_index
     )
