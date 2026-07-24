@@ -14,26 +14,26 @@ const mlRoutes       = require("./routes/mlRoutes")
 const app  = express()
 const PORT = process.env.PORT || 4000
 
-// ── Middleware ────────────────────────────────────────────────────────────────
+// ── Middleware 
 
 app.use(cors())           // allow React (port 3000) to call this server
 app.use(express.json())   // parse incoming JSON bodies
 
 
-// ── Connect to MongoDB ────────────────────────────────────────────────────────
+// ── Connect to MongoDB 
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log("MongoDB connected"))
     .catch(err => console.log("MongoDB error:", err))
 
-// ── Routes ────────────────────────────────────────────────────────────────────
+// ── Routes 
 
 app.use("/products",  productRoutes)
 app.use("/customers", customerRoutes)
 app.use("/ml",        mlRoutes)
 app.use("/auth", authRoutes)
 
-// ── Health check ──────────────────────────────────────────────────────────────
+// ── Health check 
 
 app.get("/", (req, res) => {
     res.json({
@@ -54,7 +54,7 @@ app.get("/", (req, res) => {
     })
 })
 
-// ── Start server ──────────────────────────────────────────────────────────────
+// ── Start server 
 
 app.listen(PORT, () => {
     console.log(`Node server running on port ${PORT}`)

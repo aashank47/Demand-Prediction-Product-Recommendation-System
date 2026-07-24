@@ -64,12 +64,14 @@ async function seed() {
 
             productMap[code] = {
                 productCode:  code,
-                product:      row["Product"]       || "",
-                brand:        row["Brand"]          || "",
-                price:        parseFloat(row["Price"]) || 0,
-                ram:          row["RAM"]            || "",
-                rom:          row["ROM"]            || "",
-                region:       row["Region"]         || "",
+                product:      row["Product"]               || "",
+                brand:        row["Brand"]                 || "",
+                model:        row["Model"]                 || "",
+                price:        parseFloat(row["Price"])     || 0,
+                ram:          row["RAM"]                   || "",
+                rom:          row["ROM"]                   || "",
+                ssd:          row["SSD"]                   || "",
+                region:       row["Region"]                || "",
                 quantitySold: parseInt(row["Quantity Sold"]) || 0,
                 month:        month
             }

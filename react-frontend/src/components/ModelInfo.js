@@ -118,7 +118,7 @@ function ModelInfo() {
                             <span style={styles.metricLabel}>{m.label}</span>
                             <span style={{
                                 ...styles.metricValue,
-                                ...(m.highlight ? { color: "#e94560" } : {})
+                                ...(m.highlight ? { color: "#a50c0c70" } : {})
                             }}>
                                 {m.value}
                             </span>

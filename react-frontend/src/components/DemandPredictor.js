@@ -60,7 +60,7 @@ function DemandPredictor() {
             <h2 style={styles.title}>Demand Predictor</h2>
             <p style={styles.subtitle}>
                 Enter a product price to predict how many units will sell.
-                Built with Linear Regression + Gradient Descent from scratch.
+                Built with Linear Regression and Gradient Descent.
             </p>
 
             {/* Input */}
@@ -109,7 +109,7 @@ function DemandPredictor() {
         {result.model_mse < 0.05
             ? "Excellent accuracy"
             : result.model_mse < 0.15
-            ? "Moderate — acceptable for single-feature model"
+            ? "Accuracy of model is moderate"
             : "High — more features would improve this"
         }
     </span>

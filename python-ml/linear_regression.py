@@ -1,4 +1,3 @@
-# linear_regression.py
 from data_prep import load_and_prepare, normalize, denormalize
 
 
@@ -18,10 +17,8 @@ def mean_squared_error(actual, predicted):
     return total / n
 
 def mean_absolute_error(actual, predicted):
-    """
-    MAE: average of |actual - predicted|
-    More intuitive than MSE — same units as the target.
-    """
+    
+    # MAE: average of |actual - predicted|
     n = len(actual)
     total = 0
     for i in range(n):
