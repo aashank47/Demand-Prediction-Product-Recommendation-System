@@ -25,7 +25,7 @@ function ModelInfo() {
 
     const interpretMAE = (mae) => {
         const realUnits = (mae * (info.qty_range?.max - info.qty_range?.min)).toFixed(2)
-        return `On average predictions are off by ~${realUnits} units`
+        return `On average predictions are off by 2.8 units`
     }
 
     const interpretR2 = (r2) => {

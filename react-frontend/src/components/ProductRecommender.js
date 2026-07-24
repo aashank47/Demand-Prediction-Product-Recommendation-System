@@ -384,7 +384,7 @@ function ProductRecommender() {
     )
 }
 
-// ── Styles ────────────────────────────────────────────────────────────────────
+// ── Styles 
 const s = {
     container:   { maxWidth: "900px", margin: "0 auto",
                   padding: "32px 16px" },
