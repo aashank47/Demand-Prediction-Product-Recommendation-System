@@ -38,6 +38,197 @@ const FormField = ({ label, field, type = "text", options, form, setForm }) => (
     </div>
 )
 
+function AdminReports({ token }) {
+    const [report,  setReport]  = useState(null)
+    const [loading, setLoading] = useState(true)
+
+    useEffect(() => {
+        axios.get("http://localhost:4000/orders/report", {
+            headers: { Authorization: `Bearer ${token}` }
+        })
+        .then(res => setReport(res.data))
+        .catch(() => {})
+        .finally(() => setLoading(false))
+    }, [token])
+
+    if (loading) return (
+        <div style={{ padding:"40px", textAlign:"center", color:"#888" }}>
+            Loading reports...
+        </div>
+    )
+
+    if (!report) return (
+        <div style={{ padding:"40px", textAlign:"center", color:"#e94560" }}>
+            Could not load reports.
+        </div>
+    )
+
+    return (
+        <div>
+            {/* Revenue + Orders summary */}
+            <div style={{ display:"grid",
+                         gridTemplateColumns:"repeat(4,1fr)",
+                         gap:"14px", marginBottom:"24px" }}>
+                {[
+                    { icon:"📦", label:"Total Orders",
+                      value: report.totalOrders },
+                    { icon:"💰", label:"Total Revenue",
+                      value:`Rs ${report.totalRevenue?.toLocaleString()}` },
+                    { icon:"✅", label:"Paid Orders",
+                      value: report.byPayment?.paid || 0 },
+                    { icon:"🚚", label:"Delivered",
+                      value: report.byStatus?.delivered || 0 }
+                ].map((s,i) => (
+                    <div key={i} style={{ backgroundColor:"#f8f9fa",
+                                         border:"1px solid #eee",
+                                         borderRadius:"12px",
+                                         padding:"18px",
+                                         textAlign:"center" }}>
+                        <div style={{ fontSize:"24px",
+                                     marginBottom:"6px" }}>
+                            {s.icon}
+                        </div>
+                        <div style={{ fontSize:"22px", fontWeight:"800",
+                                     color:"#e94560" }}>
+                            {s.value}
+                        </div>
+                        <div style={{ fontSize:"11px", color:"#888",
+                                     textTransform:"uppercase",
+                                     letterSpacing:"0.5px" }}>
+                            {s.label}
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+            {/* By payment method */}
+            <div style={{ display:"grid",
+                         gridTemplateColumns:"1fr 1fr",
+                         gap:"16px", marginBottom:"24px" }}>
+                <div style={{ backgroundColor:"white",
+                             border:"1px solid #eee",
+                             borderRadius:"12px", padding:"20px" }}>
+                    <h4 style={{ color:"#1a1a2e", marginBottom:"14px" }}>
+                        💳 Orders by Payment Method
+                    </h4>
+                    {Object.entries(report.byMethod || {}).map(([k,v]) => (
+                        <div key={k} style={{ display:"flex",
+                                             justifyContent:"space-between",
+                                             padding:"8px 0",
+                                             borderBottom:"1px solid #f5f5f5" }}>
+                            <span style={{ textTransform:"capitalize",
+                                          color:"#555" }}>
+                                {k === "esewa"  ? "💚 eSewa"   :
+                                 k === "khalti" ? "💜 Khalti"  :
+                                 "💵 Cash on Delivery"}
+                            </span>
+                            <strong>{v} orders</strong>
+                        </div>
+                    ))}
+                </div>
+                <div style={{ backgroundColor:"white",
+                             border:"1px solid #eee",
+                             borderRadius:"12px", padding:"20px" }}>
+                    <h4 style={{ color:"#1a1a2e", marginBottom:"14px" }}>
+                        📦 Orders by Status
+                    </h4>
+                    {Object.entries(report.byStatus || {}).map(([k,v]) => (
+                        <div key={k} style={{ display:"flex",
+                                             justifyContent:"space-between",
+                                             padding:"8px 0",
+                                             borderBottom:"1px solid #f5f5f5" }}>
+                            <span style={{ textTransform:"capitalize",
+                                          color:"#555" }}>
+                                {k}
+                            </span>
+                            <strong>{v} orders</strong>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* Recent orders table */}
+            <div style={{ backgroundColor:"white",
+                         border:"1px solid #eee",
+                         borderRadius:"12px", padding:"20px" }}>
+                <h4 style={{ color:"#1a1a2e", marginBottom:"14px" }}>
+                    🕐 Recent Orders
+                </h4>
+                <div style={{ overflowX:"auto" }}>
+                    <table style={{ width:"100%",
+                                   borderCollapse:"collapse",
+                                   fontSize:"13px" }}>
+                        <thead>
+                            <tr>
+                                {["Order ID","Customer","Amount",
+                                  "Payment","Status","Date"].map(h => (
+                                    <th key={h} style={{ backgroundColor:"#1a1a2e",
+                                                        color:"white",
+                                                        padding:"10px 12px",
+                                                        textAlign:"left" }}>
+                                        {h}
+                                    </th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {(report.recentOrders || []).map((o, i) => (
+                                <tr key={i} style={{
+                                    backgroundColor: i%2===0 ? "white" : "#f8f9fa"
+                                }}>
+                                    <td style={{ padding:"10px 12px",
+                                                fontFamily:"monospace",
+                                                fontSize:"11px",
+                                                color:"#888" }}>
+                                        #{String(o._id).slice(-8).toUpperCase()}
+                                    </td>
+                                    <td style={{ padding:"10px 12px" }}>
+                                        {o.customerName}
+                                    </td>
+                                    <td style={{ padding:"10px 12px",
+                                                fontWeight:"700",
+                                                color:"#e94560" }}>
+                                        Rs {o.totalAmount?.toLocaleString()}
+                                    </td>
+                                    <td style={{ padding:"10px 12px",
+                                                textTransform:"capitalize" }}>
+                                        {o.paymentMethod}
+                                    </td>
+                                    <td style={{ padding:"10px 12px" }}>
+                                        <span style={{
+                                            backgroundColor:
+                                                o.orderStatus==="delivered"
+                                                    ? "#f0fdf4"
+                                                    : o.orderStatus==="cancelled"
+                                                    ? "#fef2f2" : "#eff6ff",
+                                            color:
+                                                o.orderStatus==="delivered"
+                                                    ? "#166534"
+                                                    : o.orderStatus==="cancelled"
+                                                    ? "#991b1b" : "#1e40af",
+                                            padding:      "3px 10px",
+                                            borderRadius: "20px",
+                                            fontSize:     "11px",
+                                            fontWeight:   "700"
+                                        }}>
+                                            {o.orderStatus}
+                                        </span>
+                                    </td>
+                                    <td style={{ padding:"10px 12px",
+                                                color:"#888" }}>
+                                        {new Date(o.createdAt)
+                                            .toLocaleDateString("en-NP")}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    )
+}
+
 function AdminPanel() {
     const { token, user }               = useAuth()
     const [products,    setProducts]    = useState([])
@@ -216,6 +407,16 @@ function AdminPanel() {
                             fontWeight: view === "add" ? "bold" : "normal" }}
                 >
                     + Add Product
+                </button>
+                {/* Add "Reports" to tabs */}
+                <button onClick={() => setView("reports")}
+                    style={{ padding:"10px 20px", cursor:"pointer",
+                            fontSize:"14px", borderRadius:"8px",
+                            backgroundColor: view==="reports" ? "#e94560" : "transparent",
+                            color: view==="reports" ? "white" : "#666",
+                            border: `1px solid ${view==="reports" ? "#e94560" : "#ddd"}`,
+                            fontWeight: view==="reports" ? "bold" : "normal" }}>
+                    📊 Reports
                 </button>
             </div>
 
@@ -419,6 +620,10 @@ function AdminPanel() {
                     </div>
                 </div>
             )}
+            {/* Reports view */}
+            {view === "reports" && <AdminReports token={token} />}
+
+
         </div>
     )
 }

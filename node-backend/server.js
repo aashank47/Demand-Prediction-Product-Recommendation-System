@@ -10,6 +10,8 @@ const authRoutes = require("./routes/authRoutes")
 const productRoutes  = require("./routes/productRoutes")
 const customerRoutes = require("./routes/customerRoutes")
 const mlRoutes       = require("./routes/mlRoutes")
+const cartRoutes  = require("./routes/cartRoutes")
+const orderRoutes = require("./routes/orderRoutes")
 
 const app  = express()
 const PORT = process.env.PORT || 4000
@@ -32,7 +34,8 @@ app.use("/products",  productRoutes)
 app.use("/customers", customerRoutes)
 app.use("/ml",        mlRoutes)
 app.use("/auth", authRoutes)
-
+app.use("/cart",   cartRoutes)
+app.use("/orders", orderRoutes)
 // ── Health check 
 
 app.get("/", (req, res) => {

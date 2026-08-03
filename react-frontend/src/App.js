@@ -10,6 +10,10 @@ import ModelInfo          from "./components/ModelInfo"
 import Login              from "./components/Login"
 import Register           from "./components/Register"
 import AdminPanel         from "./components/AdminPanel"
+import Marketplace        from "./components/Marketplace"
+import Cart               from "./components/Cart"
+import Checkout           from "./components/Checkout"
+import OrderHistory       from "./components/OrderHistory"
 import "./index.css"
 
 function App() {
@@ -32,13 +36,17 @@ function App() {
 
     const renderPage = () => {
         switch (activePage) {
-            case "home":      return <Dashboard setActivePage={setActivePage} />
-            case "demand":    return <DemandPredictor onNavigate={setActivePage} />
-            case "recommend": return <ProductRecommender onNavigate={setActivePage} />
-            case "user":      return <UserRecommender onNavigate={setActivePage} />
-            case "model":     return <ModelInfo />
-            case "admin":     return <AdminPanel />
-            default:          return <Dashboard setActivePage={setActivePage} />
+            case "home":        return <Dashboard setActivePage={setActivePage} />
+            case "marketplace": return <Marketplace onNavigate={setActivePage} />
+            case "demand":      return <DemandPredictor onNavigate={setActivePage} />
+            case "recommend":   return <ProductRecommender onNavigate={setActivePage} />
+            case "user":        return <UserRecommender onNavigate={setActivePage} />
+            case "model":       return <ModelInfo />
+            case "cart":        return <Cart onNavigate={setActivePage} />
+            case "checkout":    return <Checkout onNavigate={setActivePage} />
+            case "orders":      return <OrderHistory onNavigate={setActivePage} />
+            case "admin":       return <AdminPanel />
+            default:            return <Dashboard setActivePage={setActivePage} />
         }
     }
 
@@ -56,7 +64,7 @@ function App() {
                 isOpen={sidebarOpen}
                 onClose={() => setSidebarOpen(false)}
             />
-            <main style={{ padding: "32px" }}>
+            <main style={{ padding:"32px" }}>
                 {renderPage()}
             </main>
         </div>
