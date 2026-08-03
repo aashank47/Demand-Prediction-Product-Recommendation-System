@@ -8,46 +8,39 @@ const PYTHON_API = process.env.PYTHON_API || "http://localhost:5000"
 // POST /ml/predict
 const predictDemand = async (req, res) => {
     try {
-        const { price } = req.body
-
+        const { price, ram, month, is_laptop } = req.body
         if (!price) {
             return res.status(400).json({ error: "Send a 'price' field" })
         }
-
         const response = await axios.post(`${PYTHON_API}/predict`, {
-            price: Number(price)
+            price:     Number(price),
+            ram:       Number(ram     || 8),
+            month:     Number(month   || 6),
+            is_laptop: Number(is_laptop || 0)
         })
-
         res.json(response.data)
-
     } catch (error) {
-        res.status(500).json({
-            error:   "ML service error",
-            details: error.message
-        })
+        res.status(500).json({ error: "ML service error",
+                               details: error.message })
     }
 }
 
-// POST /ml/predict/batch
 const predictBatch = async (req, res) => {
     try {
-        const { prices } = req.body
-
+        const { prices, ram, month, is_laptop } = req.body
         if (!prices || !Array.isArray(prices)) {
             return res.status(400).json({ error: "Send a 'prices' array" })
         }
-
         const response = await axios.post(`${PYTHON_API}/predict/batch`, {
-            prices: prices
+            prices:    prices,
+            ram:       Number(ram     || 8),
+            month:     Number(month   || 6),
+            is_laptop: Number(is_laptop || 0)
         })
-
         res.json(response.data)
-
     } catch (error) {
-        res.status(500).json({
-            error:   "ML service error",
-            details: error.message
-        })
+        res.status(500).json({ error: "ML service error",
+                               details: error.message })
     }
 }
 

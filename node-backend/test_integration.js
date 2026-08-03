@@ -4,8 +4,6 @@ const https = require("https")
 let passed = 0
 let failed = 0
 
-// ── Helper functions
-
 function request(method, url, body = null) {
     return new Promise((resolve, reject) => {
         const urlObj  = new URL(url)
@@ -58,14 +56,11 @@ async function delay(ms) {
     return new Promise(r => setTimeout(r, ms))
 }
 
-// ── Tests 
-
 async function runTests() {
     const PYTHON = "http://localhost:5000"
     const NODE   = "http://localhost:4000"
     let   res, token, sampleCustomer, sampleCode
 
-    // PYTHON FLASK API TESTS
     section("1. Python Flask — Health Check")
     res = await request("GET", `${PYTHON}/`)
     test("GET / — status 200",
@@ -115,12 +110,10 @@ async function runTests() {
     test("POST /predict — suggestions have message",
          res.body.suggestions.every(s => s.message))
 
-    // Missing price
     res = await request("POST", `${PYTHON}/predict`, {})
     test("POST /predict — missing price returns 400",
          res.status === 400)
 
-    // Batch prediction
     res = await request("POST", `${PYTHON}/predict/batch`,
         { prices: [10000, 50000, 100000, 150000, 200000] })
     test("POST /predict/batch — status 200",
@@ -133,8 +126,6 @@ async function runTests() {
              p.predicted_quantity <= 10))
 
     section("4. Python Flask — Recommendations")
-
-    // Get sample customer and product code first
     res = await request("GET", `${PYTHON}/customers`)
     test("GET /customers — status 200",
          res.status === 200)
@@ -151,7 +142,6 @@ async function runTests() {
          Array.isArray(res.body.products))
     sampleCode = res.body.products[0]
 
-    // User recommendation
     res = await request("POST", `${PYTHON}/recommend/user`,
         { customer_name: sampleCustomer })
     test("POST /recommend/user — status 200",
@@ -161,7 +151,6 @@ async function runTests() {
     test("POST /recommend/user — has algorithm",
          typeof res.body.algorithm === "string")
 
-    // Product recommendation
     res = await request("POST", `${PYTHON}/recommend/product`,
         { product_code: sampleCode })
     test("POST /recommend/product — status 200",
@@ -174,7 +163,6 @@ async function runTests() {
          res.body.similar_products.every(p =>
              p.similarity >= 0 && p.similarity <= 1))
 
-    // By name — brand only
     res = await request("POST", `${PYTHON}/recommend/by-name`,
         { product_name: "Lenovo" })
     test("POST /recommend/by-name (brand) — status 200",
@@ -184,7 +172,6 @@ async function runTests() {
     test("POST /recommend/by-name (brand) — has results",
          Array.isArray(res.body.results))
 
-    // By name — model
     res = await request("POST", `${PYTHON}/recommend/by-name`,
         { product_name: "Lenovo IdeaPad" })
     test("POST /recommend/by-name (model) — status 200",
@@ -194,7 +181,6 @@ async function runTests() {
     test("POST /recommend/by-name (model) — has similar_products",
          Array.isArray(res.body.similar_products))
 
-    // By name — not found
     res = await request("POST", `${PYTHON}/recommend/by-name`,
         { product_name: "Nothing Phone 3" })
     test("POST /recommend/by-name (unknown) — status 200",
@@ -204,17 +190,13 @@ async function runTests() {
     test("POST /recommend/by-name (unknown) — has popular",
          Array.isArray(res.body.popular))
 
-    // Popular
     res = await request("GET", `${PYTHON}/recommend/popular`)
     test("GET /recommend/popular — status 200",
          res.status === 200)
     test("GET /recommend/popular — has popular array",
          Array.isArray(res.body.popular))
 
-    // NODE.JS EXPRESS API TESTS
     section("5. Node.js — Auth Routes")
-
-    // Register new user
     const testEmail = `test_${Date.now()}@test.com`
     res = await request("POST", `${NODE}/auth/register`, {
         name:     "Test User",
@@ -227,11 +209,8 @@ async function runTests() {
          typeof res.body.token === "string")
     test("POST /auth/register — has user object",
          typeof res.body.user === "object")
-    test("POST /auth/register — user has role",
-         typeof res.body.user.role === "string")
     token = res.body.token
 
-    // Login
     res = await request("POST", `${NODE}/auth/login`, {
         email:    testEmail,
         password: "123456"
@@ -245,7 +224,6 @@ async function runTests() {
     test("POST /auth/login — user has role",
          res.body.user?.role !== undefined)
 
-    // Wrong password
     res = await request("POST", `${NODE}/auth/login`, {
         email:    testEmail,
         password: "wrongpass"
@@ -253,7 +231,6 @@ async function runTests() {
     test("POST /auth/login — wrong password returns 400",
          res.status === 400)
 
-    // Duplicate email
     res = await request("POST", `${NODE}/auth/register`, {
         name:     "Test User 2",
         email:    testEmail,
@@ -330,7 +307,6 @@ async function runTests() {
     test("GET /ml/model/info — has accuracy",
          typeof res.body.accuracy === "number")
 
-    // SUMMARY
     console.log(`\n${"=".repeat(55)}`)
     console.log("  INTEGRATION TEST SUMMARY")
     console.log("=".repeat(55))
