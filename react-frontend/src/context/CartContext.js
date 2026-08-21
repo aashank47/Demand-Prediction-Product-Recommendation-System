@@ -11,10 +11,9 @@ export function CartProvider({ children }) {
     const [cart,    setCart]    = useState({ items: [], total: 0, count: 0 })
     const [loading, setLoading] = useState(false)
 
-    const headers = token
-        ? { headers: { Authorization: `Bearer ${token}` } }
-        : {}
-
+    const getHeaders = () => ({
+    headers: { Authorization: `Bearer ${token}` }
+    })
     useEffect(() => {
         if (user && token) fetchCart()
         else setCart({ items: [], total: 0, count: 0 })
@@ -22,7 +21,7 @@ export function CartProvider({ children }) {
 
     const fetchCart = async () => {
         try {
-            const res = await axios.get(`${NODE_API}/cart`, headers)
+            const res = await axios.get(`${NODE_API}/cart`, getHeaders())
             setCart(res.data)
         } catch {}
     }
@@ -31,7 +30,7 @@ export function CartProvider({ children }) {
         setLoading(true)
         try {
             const res = await axios.post(
-                `${NODE_API}/cart/add`, product, headers
+                `${NODE_API}/cart/add`, product, getHeaders()
             )
             setCart(res.data)
             return { success: true }
@@ -48,7 +47,7 @@ export function CartProvider({ children }) {
             const res = await axios.put(
                 `${NODE_API}/cart/update`,
                 { productCode, quantity },
-                headers
+                getHeaders()
             )
             setCart(res.data)
         } catch {}
@@ -58,7 +57,7 @@ export function CartProvider({ children }) {
         try {
             const res = await axios.delete(
                 `${NODE_API}/cart/remove/${productCode}`,
-                headers
+                getHeaders()
             )
             setCart(res.data)
         } catch {}
@@ -67,7 +66,7 @@ export function CartProvider({ children }) {
     const clearCart = async () => {
         try {
             const res = await axios.delete(
-                `${NODE_API}/cart/clear`, headers
+                `${NODE_API}/cart/clear`, getHeaders()
             )
             setCart(res.data)
         } catch {}

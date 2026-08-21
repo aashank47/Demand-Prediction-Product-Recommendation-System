@@ -97,10 +97,32 @@ function DemandPredictor({ onNavigate }) {
     }
 
     const getLevel = qty => {
-        if (qty >= 8) return { label:"High Demand",     color:C.success, bg:"#f0fdf4", border:"#86efac", emoji:"🔥" }
-        if (qty >= 5) return { label:"Moderate Demand", color:C.warning, bg:"#fffbeb", border:"#fcd34d", emoji:"📊" }
-        return              { label:"Low Demand",       color:C.danger,  bg:"#fef2f2", border:"#fca5a5", emoji:"⚠️" }
+    if (qty >= 5.7)
+        return {
+            label:"High Demand",
+            color:C.success,
+            bg:"#f0fdf4",
+            border:"#86efac",
+            emoji:"🔥"
+        }
+
+    if (qty >= 5.0)
+        return {
+            label:"Moderate Demand",
+            color:C.warning,
+            bg:"#fffbeb",
+            border:"#fcd34d",
+            emoji:"📊"
+        }
+
+    return {
+        label:"Low Demand",
+        color:C.danger,
+        bg:"#fef2f2",
+        border:"#fca5a5",
+        emoji:"⚠️"
     }
+}
 
     const qty   = result?.predicted_quantity
     const level = qty ? getLevel(qty) : null
@@ -430,8 +452,7 @@ function DemandPredictor({ onNavigate }) {
                             ))}
                         </div>
                     </div>
-
-                    {/* Suggestions */}
+                    {/*
                     {result.suggestions && (
                         <div style={{ backgroundColor:"white", border:`1px solid ${C.border}`,
                                      borderRadius:"16px", padding:"24px", marginBottom:"20px" }}>
@@ -478,6 +499,7 @@ function DemandPredictor({ onNavigate }) {
                             </div>
                         </div>
                     )}
+                    */}
 
                     {/* Bridge to Product Recommender */}
                     <div style={{ background:`linear-gradient(135deg, ${C.navy} 0%, #16213e 100%)`,
@@ -563,9 +585,9 @@ function DemandPredictor({ onNavigate }) {
                         <div style={{ display:"flex", gap:"16px",
                                      marginBottom:"12px", flexWrap:"wrap" }}>
                             {[
-                                { color:C.danger,  label:"Low (1–4 units)"      },
-                                { color:C.warning, label:"Moderate (5–7 units)" },
-                                { color:C.success, label:"High (8–10 units)"    }
+                                { color:C.danger,  label:"Low (< 5 units)"      },
+                                { color:C.warning, label:"Moderate (5–5.69 units)" },
+                                { color:C.success, label:"High (≥ 5.7 units)"    }
                             ].map((z,i) => (
                                 <div key={i} style={{ display:"flex",
                                                      alignItems:"center", gap:"6px" }}>
@@ -594,7 +616,7 @@ function DemandPredictor({ onNavigate }) {
                                 <ReferenceLine y={5} stroke={C.warning}
                                     strokeDasharray="4 4"
                                     label={{ value:"Moderate", fill:C.warning, fontSize:11 }} />
-                                <ReferenceLine y={8} stroke={C.success}
+                                <ReferenceLine y={7} stroke={C.success}
                                     strokeDasharray="4 4"
                                     label={{ value:"High", fill:C.success, fontSize:11 }} />
                                 <Line type="monotone" dataKey="quantity"
