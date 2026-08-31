@@ -273,7 +273,8 @@ def recommend_by_name():
     is_brand_only = search in all_brands
 
     if is_brand_only:
-        actual_brand   = df[df["Brand"].str.lower() == search]["Brand"].iloc[0]
+        actual_brand = df[df["Brand"].str.lower() == search]["Brand"].iloc[0]
+
         brand_products = (
             df[df["Brand"].str.lower() == search]
             .groupby(["Brand", "Model", "Product", "RAM", "ROM"])
@@ -282,16 +283,29 @@ def recommend_by_name():
             .sort_values("Quantity Sold", ascending=False)
             .head(5)
         )
+
         results = []
+
         for _, row in brand_products.iterrows():
+            # Find the price for this specific product
+            product_rows = df[
+                (df["Brand"] == row["Brand"]) &
+                (df["Model"] == row["Model"]) &
+                (df["Product"] == row["Product"])
+            ]
+
+            price = product_rows["Price"].iloc[0]
+
             results.append({
                 "brand":      row["Brand"],
                 "model":      row["Model"],
                 "product":    row["Product"],
+                "price":      float(price),
                 "ram":        row["RAM"],
                 "rom":        row["ROM"],
                 "total_sold": int(row["Quantity Sold"])
             })
+
         return jsonify({
             "searched_for": data["product_name"],
             "search_type":  "brand",
@@ -299,7 +313,6 @@ def recommend_by_name():
             "message":      f"Top selling {actual_brand} products",
             "results":      results
         })
-
     matched_code = None
     matched_info = None
     best_score   = 0
